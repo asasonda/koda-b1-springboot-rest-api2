@@ -2,14 +2,12 @@ package com.kodaticketing.koda_ticket.controllers;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.util.UriComponents;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import com.kodaticketing.koda_ticket.Exception.TicketRuleViolationException;
 import com.kodaticketing.koda_ticket.dto.TicketPageResponse;
 import com.kodaticketing.koda_ticket.dto.TicketRequest;
 import com.kodaticketing.koda_ticket.dto.TicketResponse;
-import com.kodaticketing.koda_ticket.models.Ticket;
 import com.kodaticketing.koda_ticket.services.TicketService;
 
 import jakarta.validation.Valid;
@@ -44,13 +42,13 @@ public class TicketController {
         this.service = service;
     }
 
-    @GetMapping
-    public ResponseEntity<List<TicketResponse>> getAll() {
-        List<TicketResponse> responses = service.getAllTicket().stream().map(TicketResponse::from).toList();
-        return ResponseEntity.ok(responses);
-    }
+    // @GetMapping()
+    // public ResponseEntity<List<TicketResponse>> getAll() {
+    //     List<TicketResponse> responses = service.getAllTicket().stream().map(TicketResponse::from).toList();
+    //     return ResponseEntity.ok(responses);
+    // }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> findById(@PathVariable("id") long id) {
         if(id <= 0){
             return ResponseEntity.badRequest().build();
@@ -68,10 +66,10 @@ public class TicketController {
         return ResponseEntity.created(location).body(TicketResponse.from(create));
     }
 
-    @GetMapping
+    @GetMapping()
     public ResponseEntity<TicketPageResponse> findPage(
         @RequestParam(name = "afterId", defaultValue = "0") @PositiveOrZero long afterId,
-        @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max (100) int size
+        @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(100) int size
     ) {
         var page = service.findPage(afterId, size);
         var response = TicketPageResponse.from(page);
@@ -80,7 +78,7 @@ public class TicketController {
     
     @PutMapping("/{id}")
     public ResponseEntity<TicketResponse> update(
-        @PathVariable("id") @Positive long id, @Valid  @RequestBody TicketRequest request
+        @PathVariable("id") @Positive long id, @Valid @RequestBody TicketRequest request
     ) {
         return ResponseEntity.of(service.update(id, request.evenName(), request.price(), request.availableStock()).map(TicketResponse::from));
     }
@@ -95,6 +93,4 @@ public class TicketController {
     public ResponseEntity<Map<String, String>> handleBusinessRule(TicketRuleViolationException e){
         return ResponseEntity.status(422).body(Map.of("message", e.getMessage()));
     }
-
-    
 }

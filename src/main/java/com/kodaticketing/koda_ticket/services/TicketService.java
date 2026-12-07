@@ -7,7 +7,6 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.kodaticketing.koda_ticket.Exception.TicketRuleViolationException;
-import com.kodaticketing.koda_ticket.dto.TicketRequest;
 import com.kodaticketing.koda_ticket.models.Ticket;
 import com.kodaticketing.koda_ticket.models.TicketPage;
 import com.kodaticketing.koda_ticket.repositories.TicketRepository;

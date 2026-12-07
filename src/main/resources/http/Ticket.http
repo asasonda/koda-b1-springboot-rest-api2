@@ -5,11 +5,11 @@ GET {{base}}/api/v1/ticket/1
 Accept: application/json
 
 ### get all
-GET {{base}}/api/v1/ticket
-Accept: application/json
+# GET {{base}}/api/v1/ticket
+# Accept: application/json
 
 ### pagination
-GET {{base}}/api/v1/ticket?size=2
+GET {{base}}/api/v1/ticket?size=3
 Accept: application/json
 
 ### create
@@ -18,7 +18,6 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "id": 2,
     "evenName": "Mpl Id",
     "price": 80000,
     "availableStock": 10
@@ -37,4 +36,4 @@ Content-Type: application/json
 }
 
 ### delete
-DELETE {{base}}/api/v1/ticket/1
+DELETE {{base}}/api/v1/ticket/3
