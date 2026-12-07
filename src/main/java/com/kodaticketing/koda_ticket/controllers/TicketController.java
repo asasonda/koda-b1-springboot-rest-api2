@@ -10,6 +10,12 @@ import com.kodaticketing.koda_ticket.dto.TicketRequest;
 import com.kodaticketing.koda_ticket.dto.TicketResponse;
 import com.kodaticketing.koda_ticket.services.TicketService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -19,7 +25,9 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -32,21 +40,28 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 
 
-
+@Tag(name = "Ticket", description = "Ticket Management Api")
 @RestController
 @RequestMapping("/api/v1/ticket")
 public class TicketController {
     private final TicketService service;
 
     public TicketController(TicketService service) {
-        this.service = service;
+        this.service = Objects.requireNonNull(service);
     }
 
-    // @GetMapping()
-    // public ResponseEntity<List<TicketResponse>> getAll() {
-    //     List<TicketResponse> responses = service.getAllTicket().stream().map(TicketResponse::from).toList();
-    //     return ResponseEntity.ok(responses);
-    // }
+    @Operation(summary = "Get Product by ID", description = "Info Product by ID")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "Product found"),
+                        @ApiResponse(responseCode = "400", description = "Invalid product ID", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+                        @ApiResponse(responseCode = "404", description = "Product not found", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+        })
+
+    @GetMapping()
+    public ResponseEntity<List<TicketResponse>> getAll() {
+        List<TicketResponse> responses = service.getAllTicket().stream().map(TicketResponse::from).toList();
+        return ResponseEntity.ok(responses);
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<TicketResponse> findById(@PathVariable("id") long id) {
@@ -66,7 +81,7 @@ public class TicketController {
         return ResponseEntity.created(location).body(TicketResponse.from(create));
     }
 
-    @GetMapping()
+    @GetMapping("/pagination")
     public ResponseEntity<TicketPageResponse> findPage(
         @RequestParam(name = "afterId", defaultValue = "0") @PositiveOrZero long afterId,
         @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(100) int size

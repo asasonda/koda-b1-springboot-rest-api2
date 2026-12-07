@@ -5,11 +5,11 @@ GET {{base}}/api/v1/ticket/1
 Accept: application/json
 
 ### get all
-# GET {{base}}/api/v1/ticket
-# Accept: application/json
+GET {{base}}/api/v1/ticket
+Accept: application/json
 
 ### pagination
-GET {{base}}/api/v1/ticket?size=3
+GET {{base}}/api/v1/ticket/pagination?size=3
 Accept: application/json
 
 ### create

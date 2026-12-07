@@ -1,0 +1,17 @@
+server:
+  port: 0
+
+logging:
+  level:
+    root: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+koda-ticket:
+  ticket:
+    min-price: 1000
+    max-page-size: 20
