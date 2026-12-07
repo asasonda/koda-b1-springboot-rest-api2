@@ -1,5 +1,6 @@
 package com.kodaticketing.koda_ticket.repositories;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,5 +12,10 @@ import com.kodaticketing.koda_ticket.models.Ticket;
 public interface TicketRepository{
     List<Ticket> getAllTicket();
     Optional<Ticket> findById(long id);
-    boolean addTicket(Ticket ticket);
+    Ticket addTicket(String evenName, BigDecimal price, int availableStock);
+
+    List<Ticket> findAfter(long afterId, int limit);
+    boolean insertIfAbsent(Ticket ticket);
+    Optional<Ticket> update(Ticket ticket);
+    boolean deleteById(long id);
 }

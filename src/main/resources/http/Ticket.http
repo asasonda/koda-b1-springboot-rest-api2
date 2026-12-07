@@ -8,6 +8,10 @@ Accept: application/json
 GET {{base}}/api/v1/ticket
 Accept: application/json
 
+### pagination
+GET {{base}}/api/v1/ticket?size=2
+Accept: application/json
+
 ### create
 POST {{base}}/api/v1/ticket
 Accept: application/json
@@ -19,3 +23,18 @@ Content-Type: application/json
     "price": 80000,
     "availableStock": 10
 }
+
+### update
+POST {{base}}/api/v1/ticket/2
+Accept: application/json
+Content-Type: application/json
+
+{
+    "id": 2,
+    "evenName": "Mpl Id",
+    "price": 80000,
+    "availableStock": 10
+}
+
+### delete
+DELETE {{base}}/api/v1/ticket/1
